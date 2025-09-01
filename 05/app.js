@@ -8,6 +8,31 @@ const stats = {
 };
 
 /* tutaj umieść swój kod */
+const elements = document.querySelectorAll('p.text');
+
+function increment(category, key) {
+    if (category[key] !== undefined) {
+        category[key]++;
+    } else {
+        category[key] = 1;
+    }
+}
+
+const counter = function(e) {
+    
+    const pId = e.currentTarget.dataset.id;
+    increment(stats.paragraphs, pId);
+    
+    if(e.target.tagName === 'A' && e.target.classList.contains('link')) {
+        e.preventDefault();
+        const href = e.target.getAttribute('href');
+        increment(stats.links, href);
+    }
+
+    fireCustomEvent(statsElement, 'render');
+}
+
+elements.forEach(p => p.addEventListener('click', counter));
 
 
 /* nie modyfikuj kodu poniżej, ale przeanalizuj go */
